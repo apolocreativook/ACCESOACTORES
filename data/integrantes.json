@@ -1,10 +1,10 @@
 [
   {
     "id": "participante-001",
-    "name": "Integrante de ejemplo 1",
-    "code_hash": "228814bb4a89aacf4b890a2264482b8cbcaf5b73cf89b1e44bf4060fdbf39576",
+    "name": "Lolo Ramos",
+    "code_hash": "34024409",
     "production_id": "domingo-insoportable",
-    "role": "Actor/Actriz",
+    "role": "Actor/Actriz/Director",
     "active": true
   },
   {
