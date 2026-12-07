@@ -1,12 +1,9 @@
 {
-  "name": "apolo-portal-privado",
+  "name": "apolo-creativo-portal",
   "version": "1.0.0",
   "private": true,
-  "description": "Portal privado de integrantes de Apolo Creativo",
+  "description": "Portal institucional privado de Apolo Creativo",
   "scripts": {
     "start": "node servidor.js"
-  },
-  "engines": {
-    "node": ">=18"
   }
 }
