@@ -1,0 +1,12 @@
+[
+  {
+    "nombre": "Integrante de prueba",
+    "codigo": "CAMBIAR-ESTE-CODIGO",
+    "rol": "Integrante",
+    "producciones": [
+      "Mi casa es un quilombo",
+      "No se abre la puerta después de las ocho"
+    ],
+    "activo": true
+  }
+]
