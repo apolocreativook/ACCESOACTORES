@@ -18,7 +18,11 @@
 .production-section-btn small{color:var(--muted);font-size:12px;line-height:1.4}
 .material-detail-head h2{font:500 28px "Playfair Display";margin:5px 0;color:var(--gold2)}
 @media(max-width:600px){.production-sections{grid-template-columns:1fr;gap:12px}.production-section-btn{min-height:98px;padding:18px}.production-section-btn strong{font-size:20px}}
-.material-text{white-space:pre-wrap;color:#d0c9d1;line-height:1.85;margin:18px 0}.material-files{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.material-link{display:inline-block;padding:11px 15px;border:1px solid #62533d;border-radius:9px;color:var(--gold2)!important;text-decoration:none;background:#211e26}.material-link:hover{border-color:var(--gold)}
+.material-text{white-space:pre-wrap;color:#d0c9d1;line-height:1.85;margin:18px 0}
+.pdf-viewer{width:100%;margin:22px 0 8px;border:1px solid #66543b;border-radius:12px;overflow:hidden;background:#fff}
+.pdf-viewer iframe{display:block;width:100%;height:68vh;min-height:460px;border:0;background:#fff}
+@media(max-width:600px){.pdf-viewer iframe{height:70vh;min-height:400px}}
+.material-files{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.material-link{display:inline-block;padding:11px 15px;border:1px solid #62533d;border-radius:9px;color:var(--gold2)!important;text-decoration:none;background:#211e26}.material-link:hover{border-color:var(--gold)}
 .material-modal{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:24px}
 .material-modal-backdrop{position:absolute;inset:0;background:rgba(5,4,8,.82);backdrop-filter:blur(5px)}
 .material-modal-window{position:relative;z-index:1;width:min(860px,100%);max-height:min(84vh,900px);overflow:auto;background:linear-gradient(145deg,#211e26,#151319);border:1px solid #66543b;border-radius:18px;box-shadow:0 28px 100px #000b;animation:modalAppear .2s ease-out}
@@ -90,7 +94,7 @@ const institutional = {
    ========================================================== */
 const productionMaterials = {
   "Mi casa es un quilombo": {
-    "Mi guion": { texto: ``, archivos: [] },
+    "Mi guion": { texto: ``, embed: "https://drive.google.com/file/d/1wgR7Ogv7QthWOPIBPdbEepjm8r4viusg/preview", archivos: [] },
     "Ensayos y funciones": { texto: ``, archivos: [] },
     "Difusión": { texto: ``, archivos: [] },
     "Comunicaciones": { texto: ``, archivos: [] }
@@ -185,9 +189,12 @@ function openMaterialSection(sectionName){
  const archivos=Array.isArray(material.archivos)?material.archivos:[];
  let html=`<div class="material-detail-head"><div><div class="eyebrow">MATERIAL DE LA PRODUCCIÓN</div><h2>${escapeHtml(sectionName)}</h2></div></div><p>${escapeHtml(item[1])}</p>`;
  if(texto) html+=`<div class="material-text">${escapeHtml(texto)}</div>`;
+ if(material.embed && /^https:\/\/drive\.google\.com\/file\/d\/[\w-]+\/preview(?:\?.*)?$/i.test(String(material.embed))) {
+  html+=`<div class="pdf-viewer"><iframe src="${escapeHtml(material.embed)}" title="Guion de ${escapeHtml(currentProduction)}" loading="lazy" allow="autoplay" allowfullscreen></iframe></div>`;
+ }
  const validFiles=archivos.filter(f=>f&&/^https?:\/\//i.test(String(f.url||"")));
  if(validFiles.length) html+='<div class="material-files">'+validFiles.map(f=>`<a class="material-link" href="${escapeHtml(f.url)}" target="_blank" rel="noopener">${escapeHtml(f.nombre||"Abrir archivo")} ↗</a>`).join("")+'</div>';
- if(!texto&&!validFiles.length) html+='<div class="placeholder">Todavía no hay material cargado en esta sección. Cuando dirección o producción lo publique, lo vas a encontrar acá.</div>';
+ if(!texto&&!validFiles.length&&!material.embed) html+='<div class="placeholder">Todavía no hay material cargado en esta sección. Cuando dirección o producción lo publique, lo vas a encontrar acá.</div>';
  $("tabContent").innerHTML=html;
  const modal=$("materialModal");
  const heading=$("tabContent").querySelector(".material-detail-head h2");
