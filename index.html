@@ -75,171 +75,22 @@ const institutional = {
  acuerdo:{label:"Acuerdo de participación artística",eyebrow:"DOCUMENTACIÓN INSTITUCIONAL",html:`<h1>Acuerdo de participación artística</h1><p><em>Borrador institucional de trabajo. No constituye todavía un documento listo para firma: debe completarse con los anexos de cada producción y revisarse legalmente antes de su implementación.</em></p><h2>1. Marco general</h2><p>Apolo Creativo desarrolla proyectos teatrales independientes. Cada producción constituye un proyecto artístico con organización, participantes, necesidades y acuerdos específicos.</p><h2>2. Naturaleza de la participación</h2><p>La modalidad de participación deberá describir las condiciones reales en que se desarrolla la actividad. La denominación de vínculo independiente o cooperativo no determina por sí sola su calificación jurídica.</p><h2>3. Organización económica</h2><p>Antes del inicio de la actividad se deberá documentar por escrito la forma de registrar la recaudación, los gastos admitidos, el saldo neto, el criterio de distribución, la periodicidad de rendición y el tratamiento de cancelaciones y devoluciones.</p><h2>4. Compromisos</h2><p>Las partes deberán acordar responsabilidades, disponibilidad, ensayos, funciones, preparación del material, comunicación de ausencias y mecanismos de resolución de diferencias.</p><h2>5. Imagen, voz y propiedad intelectual</h2><p>Las autorizaciones de imagen y voz deberán ser específicas, informadas y separadas cuando corresponda. También se deberán respetar los derechos de autor y las licencias de uso de textos, música, fotografías y demás materiales.</p><h2>6. Vigencia y finalización</h2><p>La vigencia, desvinculación, reemplazos, obligaciones pendientes y cierre de la participación deberán quedar detallados en el acuerdo particular de cada integrante.</p><p><strong>Importante:</strong> este texto es una estructura preliminar y requiere revisión de un profesional del derecho en Argentina. No debe utilizarse como renuncia anticipada a derechos laborales ni como garantía de inexistencia de relación de dependencia.</p>`}
 };
 
-/* ==========================================================
-   CONTENIDOS DE LAS OBRAS — EDITAR SOLAMENTE ESTA SECCIÓN
-
-   CÓMO CARGAR TEXTOS:
-   En cada sección agregá objetos dentro de bloques:
-   { titulo: "Nombre del texto", texto: `Pegá acá el contenido.` }
-
-   Cada bloque aparecerá en un cuadro independiente con botón COPIAR TEXTO.
-   Para archivos: archivos: [{ nombre: "Abrir PDF", url: "https://..." }]
-   Para un PDF de Drive incrustado: embed: "https://drive.google.com/file/d/ID/preview"
-   Para la carpeta de imágenes, reemplazá el enlace de carpetaImagenes.
-   ========================================================== */
-const productionMaterials = {
-  "Mi casa es un quilombo": {
-    carpetaImagenes: "https://drive.google.com/drive/folders/19FXnwzZPb9laexnS_ZmeGNteWpA7Ca5i?usp=sharing",
-    "Mi guion": {
-      bloques: [],
-      embed: "https://drive.google.com/file/d/1wgR7Ogv7QthWOPIBPdbEepjm8r4viusg/preview",
-      archivos: []
-    },
-"Ensayos": {
-  bloques: [
-    {
-      titulo: "Organización de los ensayos",
-      texto: `El proceso de ensayos comenzará de manera virtual, con el objetivo de avanzar en la organización de los textos, la construcción de las escenas y la coordinación inicial de movimientos.
-
-Una vez que el guion se encuentre terminado y definido en su versión definitiva, comenzaremos con los encuentros presenciales para trabajar la puesta en escena, el desplazamiento corporal, las acciones y la interacción entre los personajes.
-
-La frecuencia de los ensayos presenciales podrá ser de una o dos veces por semana, dependiendo de las necesidades, el ritmo de trabajo y las exigencias particulares de cada obra.
-
-En cuanto a los horarios, procuraremos que los encuentros se desarrollen preferentemente durante la tarde-noche, buscando evitar las horas de mayor temperatura, especialmente durante los meses de verano.
-
-La organización de cada encuentro será comunicada con anticipación por Dirección y Producción, para que todos los integrantes puedan organizar sus tiempos y sostener el compromiso con el proceso creativo.
-
-La idea es avanzar de manera organizada, respetando los tiempos de cada etapa y construyendo, entre todos, una puesta en escena sólida.`
-    }
-  ],
-  archivos: []
-},
-    "Documentación": { bloques: [], archivos: [] },
-    "Difusión": {
-      bloques: [
-        {titulo:"Feed de Instagram",texto:`🏠 MI CASA ES UN QUILOMBO
-
-¿Qué puede salir mal cuando intentás conquistar a alguien haciéndote pasar por lo que no sos y, encima, usás una casa que ni siquiera es tuya?
-
-Marcelo tiene un plan: conquistar a Carola mostrándole una vida llena de comodidades y éxito. El pequeño detalle es que el departamento donde pretende impresionarla pertenece a su amigo Tato, que está de vacaciones… o eso cree Marcelo.
-
-Pero cuando Tato regresa antes de lo esperado, las mentiras empiezan a acumularse, las visitas aparecen en el peor momento y cada intento por solucionar las cosas termina empeorándolo todo.
-
-Una comedia de enredos, personajes desopilantes y situaciones que se salen completamente de control.
-
-🎭 MI CASA ES UN QUILOMBO
-Una comedia escrita y dirigida por Lolo Ramos.
-
-La casa es de uno solo. Los problemas son de todos.
-
-Producida por Apolo Creativo.`},
-        {titulo:"Estado de WhatsApp",texto:`🏠 ¿Una mentira para conquistar? ¿Un departamento prestado? ¿Un amigo que vuelve antes de tiempo?
-
-Lo que parecía un plan perfecto se convierte en un verdadero desastre.
-
-😂 MI CASA ES UN QUILOMBO, una comedia donde cada intento de arreglar las cosas termina generando un problema todavía más grande.
-
-🎭 Escrita y dirigida por Lolo Ramos.
-Apolo Creativo.`},
-        {titulo:"Página web – Sinopsis oficial",texto:`MI CASA ES UN QUILOMBO
-
-Marcelo está decidido a conquistar a Carola y para conseguirlo tiene un plan: mostrarle una vida de éxito, comodidades y estabilidad. ¿El problema? Nada de eso le pertenece. Para llevar adelante su mentira, utiliza el departamento de su amigo Tato, quien supuestamente está disfrutando de unas vacaciones.
-
-Todo parece marchar sobre ruedas hasta que Tato regresa inesperadamente y descubre que su casa se ha convertido en el escenario de una historia que desconoce por completo.
-
-A partir de ahí, las excusas se multiplican, las visitas inesperadas complican cada situación y los personajes quedan atrapados en una sucesión de mentiras, confusiones y encuentros tan incómodos como disparatados.
-
-Con personajes particulares, diálogos picantes y un ritmo que va en aumento, Mi casa es un quilombo es una comedia de enredos que demuestra que, cuando una mentira necesita otra para sostenerse, el desastre está garantizado.
-
-Escrita y dirigida por Lolo Ramos.
-Producción: Apolo Creativo.`},
-        {titulo:"Reel / TikTok",texto:`Marcelo quiere conquistar a Carola. ❤️
-
-Para impresionarla, le muestra un departamento espectacular… que no es suyo. 🏠
-
-Su amigo Tato está de vacaciones, así que aparentemente no hay ningún problema.
-
-Hasta que Tato vuelve.
-
-Y ahí empieza el verdadero quilombo: mentiras, visitas inesperadas, situaciones incómodas y personajes que aparecen cuando menos deberían.
-
-¿La solución? Ninguna. Porque cada vez que intentan arreglar las cosas, ¡lo empeoran!
-
-😂 MI CASA ES UN QUILOMBO
-
-Una comedia escrita y dirigida por Lolo Ramos.
-🎭 Apolo Creativo.`},
-        {titulo:"Gacetilla de prensa",texto:`APOLO CREATIVO PRESENTA: MI CASA ES UN QUILOMBO
-
-Apolo Creativo anuncia la próxima presentación de Mi casa es un quilombo, una comedia escrita y dirigida por Lolo Ramos que propone una sucesión de enredos, mentiras y situaciones desopilantes.
-
-La historia gira alrededor de Marcelo, un hombre que, decidido a conquistar a Carola, construye una realidad ficticia utilizando el departamento de su amigo Tato como escenario de su engaño. Sin embargo, lo que parecía un plan sencillo se complica cuando el dueño de casa regresa inesperadamente.
-
-A partir de ese momento, las excusas se multiplican y una serie de acontecimientos inesperados transforma el departamento en un verdadero caos.
-
-Con humor argentino, diálogos picantes y personajes tan particulares como impredecibles, la obra invita al público a disfrutar de una comedia donde nada sale como estaba planeado.
-
-Mi casa es un quilombo forma parte de la propuesta teatral de Apolo Creativo, productora independiente de Córdoba Capital.
-
-Escrita y dirigida por Lolo Ramos.
-Producción: Apolo Creativo.
-Próximamente en Córdoba.`},
-        {titulo:"Facebook – Publicación promocional",texto:`🎭 ¡SE VIENE UN VERDADERO QUILOMBO!
-
-Marcelo tiene una misión: conquistar a Carola. Para eso, necesita aparentar una vida que no tiene y encuentra la solución perfecta: usar el departamento de su amigo Tato.
-
-Todo parece estar bajo control… hasta que Tato vuelve a casa y descubre que su departamento tiene más movimiento que una terminal de ómnibus.
-
-A partir de ahí, nadie entiende nada, todos esconden algo y cada explicación abre la puerta a un problema nuevo.
-
-😂 Una comedia de enredos, personajes desopilantes y situaciones que no tienen desperdicio.
-
-🏠 MI CASA ES UN QUILOMBO
-Escrita y dirigida por Lolo Ramos.
-
-Una producción de Apolo Creativo.
-
-La casa es de uno solo. Los problemas son de todos.`},
-        {titulo:"Historia de Instagram",texto:`Una casa prestada.
-Una mentira bastante grande.
-Demasiadas visitas inesperadas.
-
-Y un quilombo que nadie sabe cómo solucionar. 😂
-
-🏠 MI CASA ES UN QUILOMBO
-
-Muy pronto.
-Apolo Creativo.`},
-        {titulo:"Cartelera – Descripción breve",texto:`Mi casa es un quilombo es una comedia de enredos escrita y dirigida por Lolo Ramos. Una mentira para conquistar, un departamento que no es propio y un regreso inesperado desatan una cadena de confusiones, encuentros incómodos y situaciones disparatadas. Cuando todos intentan ocultar algo, el resultado solo puede ser uno: ¡un verdadero quilombo!
-
-Producción: Apolo Creativo.`}
-      ],
-      archivos: []
-    },
-    "Indicaciones": { bloques: [], archivos: [] },
-    "Comunicaciones": { bloques: [], archivos: [] }
-  },
-
-  "No se abre la puerta después de las ocho": {
-    carpetaImagenes: "https://drive.google.com/drive/folders/PEGAR_ID_REAL_NO_SE_ABRE",
-    "Mi guion": { bloques: [], archivos: [] },
-    "Ensayos": { bloques: [], archivos: [] },
-    "Documentación": { bloques: [], archivos: [] },
-    "Difusión": { bloques: [], archivos: [] },
-    "Indicaciones": { bloques: [], archivos: [] },
-    "Comunicaciones": { bloques: [], archivos: [] }
-  },
-
-  "Antes de que me olvide": {
-    carpetaImagenes: "https://drive.google.com/drive/folders/PEGAR_ID_REAL_ANTES_QUE_ME_OLVIDE",
-    "Mi guion": { bloques: [], archivos: [] },
-    "Ensayos": { bloques: [], archivos: [] },
-    "Documentación": { bloques: [], archivos: [] },
-    "Difusión": { bloques: [], archivos: [] },
-    "Indicaciones": { bloques: [], archivos: [] },
-    "Comunicaciones": { bloques: [], archivos: [] }
-  }
+/* Los contenidos de cada producción se cargan desde los archivos externos de /obras. */
+const productionFiles = {
+  "Mi casa es un quilombo": "./obras/mi-casa-es-un-quilombo/contenido.js",
+  "No se abre la puerta después de las ocho": "./obras/no-se-abre-la-puerta/contenido.js",
+  "Antes de que me olvide": "./obras/antes-de-que-me-olvide/contenido.js"
 };
+const productionMaterialsCache = {};
+
+async function loadProductionMaterials(productionName) {
+  if (productionMaterialsCache[productionName]) return productionMaterialsCache[productionName];
+  const file = productionFiles[productionName];
+  if (!file) throw new Error("No se encontró el archivo de contenido de esta producción.");
+  const module = await import(file);
+  productionMaterialsCache[productionName] = module.default || {};
+  return productionMaterialsCache[productionName];
+}
 
 const sectionInfo = [
  ["Mi guion","Texto de la obra y versión PDF vigente","✦"],
@@ -273,20 +124,26 @@ function normalizeBlocks(material){
  if(String(material.texto??"").trim())return [{titulo:material.titulo||"Contenido",texto:String(material.texto)}];
  return []
 }
-function openMaterialSection(sectionName){
+async function openMaterialSection(sectionName){
  const info=sectionInfo.find(x=>x[0]===sectionName);if(!info)return;
- const production=productionMaterials[currentProduction]||{};const material=production[sectionName]||{};const blocks=normalizeBlocks(material);const files=Array.isArray(material.archivos)?material.archivos.filter(f=>f&&/^https?:\/\//i.test(String(f.url||""))):[];
+ let production;
+ try {
+  production=await loadProductionMaterials(currentProduction);
+ } catch(error) {
+  $("tabContent").innerHTML='<div class="material-detail-head"><div class="eyebrow">MATERIAL DE LA PRODUCCIÓN</div><h2 id="materialModalTitle">'+escapeHtml(sectionName)+'</h2></div><div class="placeholder">No se pudo cargar el archivo de esta producción. Verificá que la carpeta y el archivo contenido.js estén subidos en la ubicación indicada.</div>';
+  $("materialModal").classList.remove("hidden");document.body.classList.add("modal-open");return;
+ }
+ const material=production[sectionName]||{};const blocks=normalizeBlocks(material);const files=Array.isArray(material.archivos)?material.archivos.filter(f=>f&&/^https?:\/\//i.test(String(f.url||""))):[];
  let html=`<div class="material-detail-head"><div class="eyebrow">MATERIAL DE LA PRODUCCIÓN</div><h2 id="materialModalTitle">${escapeHtml(sectionName)}</h2></div><p>${escapeHtml(info[1])}</p>`;
  if(blocks.length){html+='<div class="material-list">';blocks.forEach((block,i)=>{html+=`<article class="material-card"><h3>${escapeHtml(block.titulo)}</h3><div class="material-text">${escapeHtml(block.texto)}</div><button type="button" class="copy-btn" data-copy-index="${i}">Copiar texto</button></article>`});html+='</div>'}
  if(material.embed&&/^https:\/\/drive\.google\.com\/file\/d\/[\w-]+\/preview(?:\?.*)?$/i.test(String(material.embed)))html+=`<div class="pdf-viewer"><iframe src="${escapeHtml(material.embed)}" title="Guion de ${escapeHtml(currentProduction)}" loading="lazy" allow="autoplay" allowfullscreen></iframe></div>`;
  if(files.length)html+='<div class="material-files">'+files.map(f=>`<a class="material-link" href="${escapeHtml(f.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(f.nombre||"Abrir archivo")} ↗</a>`).join("")+'</div>';
  if(!blocks.length&&!files.length&&!material.embed)html+='<div class="placeholder">Todavía no hay material cargado en esta sección. Cuando dirección o producción lo publique, lo vas a encontrar acá.</div>';
-if(sectionName === "Difusión") {
-  const folder = production.carpetaImagenes || "";
-  if(folder) {
-    html += `<a class="drive-folder" href="${escapeHtml(folder)}" target="_blank" rel="noopener noreferrer">▣ &nbsp; ABRIR CARPETA DE IMÁGENES ↗</a>`;
-  }
-} $("tabContent").innerHTML=html;const modal=$("materialModal");modal.classList.remove("hidden");document.body.classList.add("modal-open");
+ if(sectionName === "Difusión") {
+  const folder=production.carpetaImagenes||"";
+  if(folder)html+=`<a class="drive-folder" href="${escapeHtml(folder)}" target="_blank" rel="noopener noreferrer">▣ &nbsp; ABRIR CARPETA DE IMÁGENES ↗</a>`;
+ }
+ $("tabContent").innerHTML=html;const modal=$("materialModal");modal.classList.remove("hidden");document.body.classList.add("modal-open");
  $("tabContent").querySelectorAll(".copy-btn").forEach(button=>{button.addEventListener("click",async()=>{const block=blocks[Number(button.dataset.copyIndex)];if(!block)return;try{await copyText(block.texto);button.textContent="¡Copiado!";button.classList.add("copied");setTimeout(()=>{button.textContent="Copiar texto";button.classList.remove("copied")},1800)}catch(err){button.textContent="No se pudo copiar";setTimeout(()=>button.textContent="Copiar texto",1800)}})});
  $("closeMaterialModal").focus()
 }
