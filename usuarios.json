@@ -11,11 +11,50 @@
     "activo": true
   },
   {
-    "nombre": "Juan Pablo",
-    "codigo": "46311465",
+    "nombre": "Delfi",
+    "codigo": "apolo872",
+    "rol": "Actriz",
+    "obras": [
+      "Mi casa es un quilombo"
+    ],
+    "activo": true
+  },
+    {
+    "nombre": "Luca",
+    "codigo": "apolo515",
     "rol": "Actor",
     "obras": [
+      "Mi casa es un quilombo"
+    ],
+    "activo": true
+  },
+      {
+    "nombre": "Rita",
+    "codigo": "apolo009",
+    "rol": "Actriz",
+    "obras": [
+      "Mi casa es un quilombo",
+      "No se abre la puerta después de las ocho",
       "Antes de que me olvide"
+    ],
+    "activo": true
+  },
+      {
+    "nombre": "Liliana",
+    "codigo": "apolo210",
+    "rol": "Actriz",
+    "obras": [
+      "No se abre la puerta después de las ocho",
+      "Antes de que me olvide"
+    ],
+    "activo": true
+  },
+      {
+    "nombre": "Mariano",
+    "codigo": "apolo894",
+    "rol": "Actor",
+    "obras": [
+      "Mi casa es un quilombo",
     ],
     "activo": true
   }
