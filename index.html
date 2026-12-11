@@ -265,8 +265,12 @@ function openMaterialSection(sectionName){
  if(material.embed&&/^https:\/\/drive\.google\.com\/file\/d\/[\w-]+\/preview(?:\?.*)?$/i.test(String(material.embed)))html+=`<div class="pdf-viewer"><iframe src="${escapeHtml(material.embed)}" title="Guion de ${escapeHtml(currentProduction)}" loading="lazy" allow="autoplay" allowfullscreen></iframe></div>`;
  if(files.length)html+='<div class="material-files">'+files.map(f=>`<a class="material-link" href="${escapeHtml(f.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(f.nombre||"Abrir archivo")} ↗</a>`).join("")+'</div>';
  if(!blocks.length&&!files.length&&!material.embed)html+='<div class="placeholder">Todavía no hay material cargado en esta sección. Cuando dirección o producción lo publique, lo vas a encontrar acá.</div>';
- const folder=production.carpetaImagenes||"";if(folder)html+=`<a class="drive-folder" href="${escapeHtml(folder)}" target="_blank" rel="noopener noreferrer">▣ &nbsp; ABRIR CARPETA DE IMÁGENES ↗</a>`;
- $("tabContent").innerHTML=html;const modal=$("materialModal");modal.classList.remove("hidden");document.body.classList.add("modal-open");
+if(sectionName === "Difusión") {
+  const folder = production.carpetaImagenes || "";
+  if(folder) {
+    html += `<a class="drive-folder" href="${escapeHtml(folder)}" target="_blank" rel="noopener noreferrer">▣ &nbsp; ABRIR CARPETA DE IMÁGENES ↗</a>`;
+  }
+} $("tabContent").innerHTML=html;const modal=$("materialModal");modal.classList.remove("hidden");document.body.classList.add("modal-open");
  $("tabContent").querySelectorAll(".copy-btn").forEach(button=>{button.addEventListener("click",async()=>{const block=blocks[Number(button.dataset.copyIndex)];if(!block)return;try{await copyText(block.texto);button.textContent="¡Copiado!";button.classList.add("copied");setTimeout(()=>{button.textContent="Copiar texto";button.classList.remove("copied")},1800)}catch(err){button.textContent="No se pudo copiar";setTimeout(()=>button.textContent="Copiar texto",1800)}})});
  $("closeMaterialModal").focus()
 }
