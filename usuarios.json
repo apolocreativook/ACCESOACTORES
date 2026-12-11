@@ -11,3 +11,14 @@
     "activo": true
   }
 ]
+[
+  {
+    "nombre": "Juan Pablo",
+    "codigo": "46311465",
+    "rol": "Actor",
+    "obras": [
+      "Antes de que me olvide"
+    ],
+    "activo": true
+  }
+]
