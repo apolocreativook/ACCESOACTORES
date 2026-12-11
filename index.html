@@ -18,7 +18,18 @@
 .production-section-btn small{color:var(--muted);font-size:12px;line-height:1.4}
 .material-detail-head h2{font:500 28px "Playfair Display";margin:5px 0;color:var(--gold2)}
 @media(max-width:600px){.production-sections{grid-template-columns:1fr;gap:12px}.production-section-btn{min-height:98px;padding:18px}.production-section-btn strong{font-size:20px}}
-.material-text{white-space:pre-wrap;color:#d0c9d1;line-height:1.85;margin:18px 0}.material-files{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.material-link{display:inline-block;padding:11px 15px;border:1px solid #62533d;border-radius:9px;color:var(--gold2)!important;text-decoration:none;background:#211e26}.material-link:hover{border-color:var(--gold)}footer{border-top:1px solid var(--line);padding:25px 0;color:#817986;font-size:11px;letter-spacing:.08em;text-align:center;margin-top:65px}@media(max-width:600px){.top{padding:18px 0}.brandname{font-size:17px}.login{padding:26px 22px;margin:5vh auto}.section-head{align-items:start;flex-direction:column}.toolbar{width:100%;justify-content:space-between}}
+.material-text{white-space:pre-wrap;color:#d0c9d1;line-height:1.85;margin:18px 0}.material-files{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.material-link{display:inline-block;padding:11px 15px;border:1px solid #62533d;border-radius:9px;color:var(--gold2)!important;text-decoration:none;background:#211e26}.material-link:hover{border-color:var(--gold)}
+.material-modal{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:24px}
+.material-modal-backdrop{position:absolute;inset:0;background:rgba(5,4,8,.82);backdrop-filter:blur(5px)}
+.material-modal-window{position:relative;z-index:1;width:min(860px,100%);max-height:min(84vh,900px);overflow:auto;background:linear-gradient(145deg,#211e26,#151319);border:1px solid #66543b;border-radius:18px;box-shadow:0 28px 100px #000b;animation:modalAppear .2s ease-out}
+.material-modal-close{position:sticky;top:12px;float:right;margin:12px 12px 0 0;z-index:3;width:40px;height:40px;border:1px solid #65543d;border-radius:50%;background:#17141c;color:var(--gold2);font-size:27px;line-height:1}
+.material-modal-close:hover{background:#302638;border-color:var(--gold)}
+.material-modal-content{border:0;border-radius:18px;background:transparent;padding:clamp(25px,5vw,48px);padding-top:58px;min-height:220px}
+.material-modal-content .material-detail-head h2{font-size:clamp(27px,4vw,36px)}
+body.modal-open{overflow:hidden}
+@keyframes modalAppear{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:600px){.material-modal{padding:12px}.material-modal-window{max-height:90vh;border-radius:14px}.material-modal-content{padding:56px 20px 26px}.material-modal-close{position:absolute;top:10px;right:10px;margin:0}}
+footer{border-top:1px solid var(--line);padding:25px 0;color:#817986;font-size:11px;letter-spacing:.08em;text-align:center;margin-top:65px}@media(max-width:600px){.top{padding:18px 0}.brandname{font-size:17px}.login{padding:26px 22px;margin:5vh auto}.section-head{align-items:start;flex-direction:column}.toolbar{width:100%;justify-content:space-between}}
 .remember-option{display:flex;align-items:center;gap:9px;margin:4px 0 17px;color:var(--muted);font-size:13px;cursor:pointer}.remember-option input{width:16px;height:16px;accent-color:var(--gold);cursor:pointer}\n</style>
 </head>
 <body>
@@ -46,9 +57,12 @@
 <p class="muted">Seleccioná el apartado que necesitás consultar.</p>
 <div class="production-sections" id="productionSections"></div>
 </div>
-<div id="materialDetailView" class="hidden">
-<button class="back" id="backToSections">← Volver a la obra</button>
-<div class="contentbox" id="tabContent"></div>
+<div id="materialModal" class="material-modal hidden" role="dialog" aria-modal="true" aria-labelledby="materialModalTitle">
+  <div class="material-modal-backdrop" id="materialModalBackdrop"></div>
+  <section class="material-modal-window">
+    <button type="button" class="material-modal-close" id="closeMaterialModal" aria-label="Cerrar ventana">×</button>
+    <div class="contentbox material-modal-content" id="tabContent"></div>
+  </section>
 </div>
 </main>
 <main id="institutionalView" class="hidden content"><button class="back" id="backInstitutional">← Volver al portal</button><article class="contentbox" id="institutionalContent"></article></main>
@@ -119,10 +133,10 @@ function clearRememberedCode(){
  try{localStorage.removeItem("apoloRememberedCode")}catch(e){}
 }
 function enterProduction(name){
+ closeMaterialModal();
  currentProduction=name;
  $("productionTitle").textContent=name;
  $("productionMenuView").classList.remove("hidden");
- $("materialDetailView").classList.add("hidden");
  renderProductionSections();
  show("productionView");
 }
@@ -175,18 +189,27 @@ function openMaterialSection(sectionName){
  if(validFiles.length) html+='<div class="material-files">'+validFiles.map(f=>`<a class="material-link" href="${escapeHtml(f.url)}" target="_blank" rel="noopener">${escapeHtml(f.nombre||"Abrir archivo")} ↗</a>`).join("")+'</div>';
  if(!texto&&!validFiles.length) html+='<div class="placeholder">Todavía no hay material cargado en esta sección. Cuando dirección o producción lo publique, lo vas a encontrar acá.</div>';
  $("tabContent").innerHTML=html;
- $("productionMenuView").classList.add("hidden");
- $("materialDetailView").classList.remove("hidden");
+ const modal=$("materialModal");
+ const heading=$("tabContent").querySelector(".material-detail-head h2");
+ if(heading) heading.id="materialModalTitle";
+ modal.classList.remove("hidden");
+ document.body.classList.add("modal-open");
+ $("closeMaterialModal").focus();
 }
-$("backToSections").onclick=()=>{
- $("materialDetailView").classList.add("hidden");
- $("productionMenuView").classList.remove("hidden");
-};
+function closeMaterialModal(){
+ $("materialModal").classList.add("hidden");
+ document.body.classList.remove("modal-open");
+} 
+$("closeMaterialModal").onclick=closeMaterialModal;
+$("materialModalBackdrop").onclick=closeMaterialModal;
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape" && !$("materialModal").classList.contains("hidden")) closeMaterialModal();
+});
 function openInstitutional(key){const item=institutional[key];$("institutionalContent").innerHTML=`<div class="eyebrow">${item.eyebrow}</div>${item.html}`;show("institutionalView")}
 $("loginForm").addEventListener("submit",async e=>{e.preventDefault();$("loginError").textContent="";const btn=e.submitter;btn.disabled=true;btn.textContent="Verificando…";try{currentCode=$("code").value.trim();currentUser=await login(currentCode);saveRememberedCode(currentCode);renderHome()}catch(err){currentCode="";$("loginError").textContent=err.message||"Revisá el código e intentá nuevamente."}finally{btn.disabled=false;btn.textContent="Ingresar al portal"}});
 $("gateForm").addEventListener("submit",e=>{e.preventDefault();$("gateError").textContent="";if($("gateCode").value.trim()!==currentCode){$("gateError").textContent="El código no coincide. Revisalo e intentá nuevamente.";return}enterProduction(pendingProduction)});
 $("gateBack").onclick=renderHome;
-$("logout").onclick=async()=>{await fetch("/api/logout",{method:"POST"}).catch(()=>{});currentUser=null;currentCode="";currentProduction="";pendingProduction="";clearRememberedCode();$("rememberAccess").checked=false;$("code").value="";show("loginView")};
+$("logout").onclick=async()=>{closeMaterialModal();await fetch("/api/logout",{method:"POST"}).catch(()=>{});currentUser=null;currentCode="";currentProduction="";pendingProduction="";clearRememberedCode();$("rememberAccess").checked=false;$("code").value="";show("loginView")};
 $("backHome").onclick=renderHome;$("backInstitutional").onclick=renderHome;
 (async function restoreRememberedAccess(){
  const savedCode=getRememberedCode();
