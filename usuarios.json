@@ -49,6 +49,15 @@
     ],
     "activo": true
   },
+        {
+    "nombre": "Dionisio",
+    "codigo": "apolo203",
+    "rol": "Actor",
+    "obras": [
+      "No se abre la puerta después de las ocho"
+    ],
+    "activo": true
+  },
       {
     "nombre": "Mariano",
     "codigo": "apolo894",
